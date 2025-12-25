@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Travel Itinerary</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                "primary": "#2a9d90", // Teal as requested
+                "secondary": "#E9C46A", // Yellow
+                "accent": "#E76F51", // Orange
+                "background-light": "#F8F9FA",
+                "background-dark": "#131f1e",
+                "heading": "#264653",
+                "subtext": "#64748B",
+                },
+                fontFamily: {
+                "display": ["Inter", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "1.25rem", "full": "9999px"},
+                boxShadow: {
+                    "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+                    "card": "0 2px 8px -1px rgba(0, 0, 0, 0.03), 0 1px 2px -1px rgba(0, 0, 0, 0.02)"
+                }
+            },
+            },
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-heading dark:text-gray-100 antialiased selection:bg-primary/20 overflow-x-hidden">
+<div class="relative flex h-auto min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Sticky Header with Location & Currency -->
+<header class="sticky top-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200/50 dark:border-gray-800/50 transition-all duration-300">
+<div class="px-5 pt-6 pb-4 flex flex-col gap-4">
+<!-- Location Status Pill -->
+<div class="flex items-center justify-center">
+<div class="flex items-center gap-2 bg-white dark:bg-gray-800 pl-3 pr-4 py-1.5 rounded-full shadow-sm border border-gray-100 dark:border-gray-700 transform transition hover:scale-105 cursor-pointer">
+<span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+<span class="text-sm font-bold tracking-tight text-heading dark:text-gray-100">Ulaanbaatar, Mongolia</span>
+</div>
+</div>
+<!-- Currency Toggle -->
+<div class="flex p-1 bg-gray-200/60 dark:bg-gray-800 rounded-xl mx-4">
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="currency" type="radio"/>
+<div class="w-full py-1.5 text-xs font-semibold text-center text-subtext rounded-lg peer-checked:bg-white peer-checked:text-heading peer-checked:shadow-sm transition-all dark:peer-checked:bg-gray-700 dark:peer-checked:text-white dark:text-gray-400">
+                            Local (MNT)
+                        </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="currency" type="radio"/>
+<div class="w-full py-1.5 text-xs font-semibold text-center text-subtext rounded-lg peer-checked:bg-white peer-checked:text-heading peer-checked:shadow-sm transition-all dark:peer-checked:bg-gray-700 dark:peer-checked:text-white dark:text-gray-400">
+                            Home (TWD)
+                        </div>
+</label>
+</div>
+</div>
+</header>
+<!-- Main Timeline Content -->
+<main class="flex-1 px-5 pt-6 pb-32">
+<!-- Day 1 Group -->
+<div class="mb-10 relative">
+<!-- Date Header -->
+<div class="sticky top-[138px] z-20 pb-4 pt-2 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm w-full">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold tracking-tight text-heading dark:text-white">Apr 24, 2026</h2>
+<span class="text-xs font-medium text-subtext bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-md">Friday</span>
+</div>
+</div>
+<!-- Timeline Visual Container -->
+<div class="relative pl-4 ml-2 border-l-2 border-dashed border-gray-300 dark:border-gray-700 space-y-6">
+<!-- Card 1: Flight 1 -->
+<div class="relative group">
+<!-- Timeline Dot -->
+<div class="absolute top-8 -left-[25px] h-4 w-4 rounded-full bg-background-light dark:bg-background-dark border-2 border-primary flex items-center justify-center z-10">
+<div class="h-1.5 w-1.5 rounded-full bg-primary"></div>
+</div>
+<!-- Card Body -->
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-card border border-gray-100 dark:border-gray-700 flex flex-col gap-4 hover:shadow-soft transition-shadow duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined" style="font-size: 24px;">flight_takeoff</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-lg font-bold text-heading dark:text-white leading-tight">Busan to Gimpo</span>
+</div>
+<p class="text-sm text-subtext dark:text-gray-400 font-medium">Korean Air • KE1104</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-gray-50 dark:border-gray-700/50 mt-1">
+<div class="flex items-center gap-1.5 text-heading dark:text-gray-200">
+<span class="material-symbols-outlined text-[18px] text-subtext">schedule</span>
+<span class="text-sm font-semibold">08:45 - 09:50</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                                    Cost
+                                </button>
+</div>
+</div>
+</div>
+<!-- Layout Gap Visualization (Layover) -->
+<div class="pl-4 py-2 flex items-center gap-3 opacity-60">
+<span class="material-symbols-outlined text-subtext text-[18px]">hourglass_empty</span>
+<span class="text-xs font-medium text-subtext">4h 30m Layover in Seoul</span>
+</div>
+<!-- Card 2: Flight 2 -->
+<div class="relative group">
+<div class="absolute top-8 -left-[25px] h-4 w-4 rounded-full bg-background-light dark:bg-background-dark border-2 border-primary flex items-center justify-center z-10">
+<div class="h-1.5 w-1.5 rounded-full bg-primary"></div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-card border border-gray-100 dark:border-gray-700 flex flex-col gap-4 hover:shadow-soft transition-shadow duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="h-12 w-12 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined" style="font-size: 24px;">flight_land</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-lg font-bold text-heading dark:text-white leading-tight">Seoul to Mongolia</span>
+</div>
+<p class="text-sm text-subtext dark:text-gray-400 font-medium">MIAT • OM302</p>
+</div>
+</div>
+</div>
+<!-- Alert Badge Example -->
+<div class="flex items-center gap-2 px-3 py-2 bg-accent/10 rounded-lg w-fit">
+<span class="material-symbols-outlined text-accent text-[16px]">info</span>
+<span class="text-xs font-semibold text-accent">Gate changed to 34B</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-gray-50 dark:border-gray-700/50 mt-1">
+<div class="flex items-center gap-1.5 text-heading dark:text-gray-200">
+<span class="material-symbols-outlined text-[18px] text-subtext">schedule</span>
+<span class="text-sm font-semibold">14:20 - 17:00</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                                    Cost
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day 2 Group -->
+<div class="relative">
+<div class="sticky top-[138px] z-20 pb-4 pt-2 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm w-full">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold tracking-tight text-heading dark:text-white">Apr 25, 2026</h2>
+<span class="text-xs font-medium text-subtext bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-md">Saturday</span>
+</div>
+</div>
+<div class="relative pl-4 ml-2 border-l-2 border-dashed border-gray-300 dark:border-gray-700 space-y-6">
+<!-- Card 3: Tour -->
+<div class="relative group">
+<div class="absolute top-8 -left-[25px] h-4 w-4 rounded-full bg-background-light dark:bg-background-dark border-2 border-secondary flex items-center justify-center z-10">
+<div class="h-1.5 w-1.5 rounded-full bg-secondary"></div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-card border border-gray-100 dark:border-gray-700 flex flex-col gap-4 hover:shadow-soft transition-shadow duration-300">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<div class="h-12 w-12 rounded-2xl bg-secondary/10 flex items-center justify-center shrink-0 text-secondary-600">
+<!-- Using forest/park icon -->
+<span class="material-symbols-outlined text-[#bfa15f]" style="font-size: 24px;">forest</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-lg font-bold text-heading dark:text-white leading-tight">Terelj National Park</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Pre-booked</span>
+<p class="text-sm text-subtext dark:text-gray-400 font-medium">Day Tour</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-gray-50 dark:border-gray-700/50 mt-1">
+<div class="flex items-center gap-1.5 text-heading dark:text-gray-200">
+<span class="material-symbols-outlined text-[18px] text-subtext">schedule</span>
+<span class="text-sm font-semibold">All Day</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary hover:text-white text-primary text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                                    Cost
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-5 h-14 w-14 bg-primary text-white rounded-full shadow-xl shadow-primary/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined" style="font-size: 28px;">add</span>
+</button>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full max-w-md bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 pb-8 pt-3 px-6 z-50 flex justify-between items-center text-xs font-medium text-subtext dark:text-gray-500">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined filled" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span>Itinerary</span>
+</button>
+<button class="flex flex-col items-center gap-1 hover:text-heading dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span>Expenses</span>
+</button>
+<button class="flex flex-col items-center gap-1 hover:text-heading dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">pie_chart</span>
+<span>Stats</span>
+</button>
+<button class="flex flex-col items-center gap-1 hover:text-heading dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</button>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FX Tools</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2A9D8F",
+                        "secondary": "#E9C46A",
+                        "terracotta": "#E76F51",
+                        "heading": "#264653",
+                        "body": "#64748B",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#131f1e",
+                        "surface": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",     /* 16px as requested */
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for clean horizontal scroll if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-heading dark:text-white pb-24">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm transition-colors duration-200">
+<div class="flex items-center p-4 pb-2 justify-between max-w-md mx-auto">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-heading dark:text-white">menu</span>
+</div>
+<h2 class="text-heading dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">FX Tools</h2>
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-heading dark:text-white">settings</span>
+</div>
+</div>
+</div>
+<div class="max-w-md mx-auto px-4 flex flex-col gap-6">
+<!-- Location Status -->
+<div class="flex justify-center items-center gap-1.5 py-1">
+<span class="material-symbols-outlined text-primary text-lg">location_on</span>
+<p class="text-body dark:text-gray-400 text-sm font-medium">Ulaanbaatar, Mongolia</p>
+</div>
+<!-- Currency Toggle -->
+<div class="flex h-12 w-full items-center justify-center rounded-lg bg-gray-200/50 dark:bg-gray-800 p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-[calc(1rem-4px)] px-2 transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-gray-700 has-[:checked]:shadow-sm has-[:checked]:text-heading dark:has-[:checked]:text-white text-body dark:text-gray-400 text-sm font-semibold leading-normal">
+<span class="truncate">Local (MNT)</span>
+<input checked="" class="invisible w-0 absolute" name="currency-mode" type="radio" value="Local"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-[calc(1rem-4px)] px-2 transition-all duration-200 has-[:checked]:bg-white dark:has-[:checked]:bg-gray-700 has-[:checked]:shadow-sm has-[:checked]:text-heading dark:has-[:checked]:text-white text-body dark:text-gray-400 text-sm font-semibold leading-normal">
+<span class="truncate">Home (TWD)</span>
+<input class="invisible w-0 absolute" name="currency-mode" type="radio" value="Home"/>
+</label>
+</div>
+<!-- Calculator Card -->
+<div class="bg-surface dark:bg-gray-800 rounded-lg shadow-soft p-5 flex flex-col gap-4 relative overflow-hidden group">
+<!-- Decorative gradient blur -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex justify-between items-center mb-1">
+<h2 class="text-heading dark:text-white text-xl font-bold">Quick Convert</h2>
+<button class="text-primary hover:text-primary/80 transition-colors">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Source Currency -->
+<div class="flex flex-col bg-background-light dark:bg-gray-700/50 rounded-lg p-3 border border-transparent focus-within:border-primary/30 transition-colors">
+<div class="flex justify-between items-center">
+<span class="text-body dark:text-gray-400 text-xs font-medium uppercase tracking-wider">Selling</span>
+<div class="flex items-center gap-1 cursor-pointer">
+<img alt="Mongolia Flag" class="w-5 h-3.5 object-cover rounded-sm shadow-sm" data-alt="Mongolian flag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5LA55VVZt8YMLJKaM-HkMrAGFs9av2OZwm-erw065AMvMit5glBaudwToAEe4HbG2MMQoM1SM7Xny6teyLsOrdxI6Xkf9Y8lSS0JehTFqr0moTzJi29y8zx2Uvs14EGIKZbPDirYqPT8FkjGY_EGteW0xOYRNrQvhlZCk71g5aQLEOVx4CdS3UQL_p94HzuMuiADsc5SiM6qJdsiKCmgfGpfIskXWgoEmqWVFiPizb9wnF-6txh1G-j68AK26nq2a6oZYIKcu_di7"/>
+<span class="text-heading dark:text-white font-bold text-sm">MNT</span>
+<span class="material-symbols-outlined text-body text-sm">expand_more</span>
+</div>
+</div>
+<div class="mt-1 flex items-baseline">
+<span class="text-2xl font-bold text-heading dark:text-white">15,000</span>
+</div>
+</div>
+<!-- Swap Button -->
+<div class="relative h-4 w-full flex items-center justify-center z-10">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-100 dark:border-gray-700"></div>
+</div>
+<button class="relative bg-white dark:bg-gray-600 border border-gray-100 dark:border-gray-500 rounded-full p-1.5 shadow-sm text-primary hover:scale-110 hover:bg-primary hover:text-white transition-all duration-200">
+<span class="material-symbols-outlined text-lg">swap_vert</span>
+</button>
+</div>
+<!-- Target Currency -->
+<div class="flex flex-col bg-background-light dark:bg-gray-700/50 rounded-lg p-3 border border-transparent focus-within:border-primary/30 transition-colors">
+<div class="flex justify-between items-center">
+<span class="text-body dark:text-gray-400 text-xs font-medium uppercase tracking-wider">Buying</span>
+<div class="flex items-center gap-1 cursor-pointer">
+<img alt="Taiwan Flag" class="w-5 h-3.5 object-cover rounded-sm shadow-sm" data-alt="Taiwan flag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPw7FIt6i-u8hYbNHM4NgLPhv9fXbSX6U8zNi-cC6yaZ1p60kcH5fxVU2_M6r-2em1aX60C5rMFKcpbf_fA07OtvAvSeJt2DJ37N5r_aV_3iet2s53jVfxdSMj3YxoeY8RL5eTSGCtyjTinLVnLc7lzh9lUTUeFFDVB2PUfj7QlfcyLoc-TOyfpPQTf3mn-7HGALIvyMtAo0ddSXAjsy41OGoNEuEaMXO4dZplgb86zKy7X2VszYI_47N2sr2qcLPAG4-QqdZi3aBc"/>
+<span class="text-heading dark:text-white font-bold text-sm">TWD</span>
+<span class="material-symbols-outlined text-body text-sm">expand_more</span>
+</div>
+</div>
+<div class="mt-1 flex items-baseline justify-between">
+<span class="text-2xl font-bold text-primary">140.50</span>
+<span class="text-xs text-body dark:text-gray-400">1 MNT ≈ 0.0094 TWD</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-2 bg-primary hover:bg-primary/90 text-white font-semibold py-3.5 rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm shadow-primary/20">
+<span>Calculate</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Rate Watch Section -->
+<div>
+<div class="flex justify-between items-end px-1 mb-4">
+<h3 class="text-heading dark:text-white text-lg font-bold">Rate Watch</h3>
+<span class="text-xs text-body dark:text-gray-400">Base: TWD</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Card 1: KRW -->
+<div class="bg-surface dark:bg-gray-800 rounded-lg p-4 shadow-soft flex flex-col gap-3 hover:translate-y-[-2px] transition-transform duration-200">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-gray-50 dark:bg-gray-700 flex items-center justify-center overflow-hidden border border-gray-100 dark:border-gray-600">
+<img alt="South Korea Flag" class="w-full h-full object-cover" data-alt="South Korean flag icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwsY-f0_QIAfqQ9qq0EYMRhHE-aIur_i6e8Wc4FR5FXg03Jtk-gKU39WHMIC-fZgxx-oGtC7f0MhsrTNWWE-I3lOvdvKP4pkV4vJZRKM_3yBX8ZKC_SNEwaqLes091oHSot3jr0l_VAySgnAIFJZ8Momo4rxhF-Ob7oEkrs3JyWi5-vOcFwHkrNTnlN_21im_lq73FUgBYLNFter-1Nr8_fnY0iSGm0W2y3P8asfA2BiDyurzMsjEURk_CIwghhN9UdRBCHqD2Vy2E"/>
+</div>
+<span class="font-bold text-heading dark:text-white">KRW</span>
+</div>
+<div class="bg-terracotta/10 rounded-md px-1.5 py-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-terracotta text-[10px]">trending_down</span>
+<span class="text-[10px] font-bold text-terracotta">-0.05%</span>
+</div>
+</div>
+<div>
+<p class="text-2xl font-bold text-heading dark:text-white tracking-tight">0.024</p>
+<p class="text-xs text-body dark:text-gray-400 mt-1">Last updated 2m ago</p>
+</div>
+</div>
+<!-- Card 2: USD -->
+<div class="bg-surface dark:bg-gray-800 rounded-lg p-4 shadow-soft flex flex-col gap-3 hover:translate-y-[-2px] transition-transform duration-200">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-gray-50 dark:bg-gray-700 flex items-center justify-center overflow-hidden border border-gray-100 dark:border-gray-600">
+<img alt="USA Flag" class="w-full h-full object-cover" data-alt="USA flag icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXSPwRqRgz-vhlCk86-DiTrg-N8j49G9HT9SDL0Tda5kCyKigvhUGYz-ZtcfvC4yH7qNHlpiY0TZ1HViky1ZiXwbjsAf3w-o2mi8b1gA9EpgVoqO3CJFxRCalDjkk0tbnfvRu3mkIqklVQ4KubC9-supSPR9x_ujBkka4ad7z5O6GKOFaFftR7kSFD2kCJ1yD-02_y7TA7986k_T5HB-vHQasNWphvtxKRlBS0IBuhSj19Wq79Mf2UneekbtISXdH1A91RxkzCKcdn"/>
+</div>
+<span class="font-bold text-heading dark:text-white">USD</span>
+</div>
+<div class="bg-primary/10 rounded-md px-1.5 py-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-primary text-[10px]">trending_up</span>
+<span class="text-[10px] font-bold text-primary">+0.12%</span>
+</div>
+</div>
+<div>
+<p class="text-2xl font-bold text-heading dark:text-white tracking-tight">31.50</p>
+<p class="text-xs text-body dark:text-gray-400 mt-1">Last updated 1m ago</p>
+</div>
+</div>
+<!-- Card 3: MNT -->
+<div class="bg-surface dark:bg-gray-800 rounded-lg p-4 shadow-soft flex flex-col gap-3 hover:translate-y-[-2px] transition-transform duration-200 border-2 border-primary/20">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-gray-50 dark:bg-gray-700 flex items-center justify-center overflow-hidden border border-gray-100 dark:border-gray-600">
+<img alt="Mongolia Flag" class="w-full h-full object-cover" data-alt="Mongolian flag icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbbBuSQXgxEH_iMoXqGlLM0FH-vzFJQWahOoj4q1BOjnBUBrvTOBjYNEKmGIhRzStjUIgcqFd5k2VYoySemEYcR4ZDqjPv2k5iEMomZg6DK8JsA_ZrkxjidQvIw2yX9IhYhhYMGTyf5Kifw7Rhk8dfM5i8j68Pwad2gmCP5ahmMNZ7u5iZbb2rg9OOlRYAEb7ezfbz3SJFPxs38y3xKfhf7oTtzy9gluycD9Q0oNXl9NbBnwt5ur8k1bo-MUD144HJbt5-IPsxLRRb"/>
+</div>
+<span class="font-bold text-heading dark:text-white">MNT</span>
+</div>
+<div class="bg-gray-100 dark:bg-gray-700 rounded-md px-1.5 py-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-body text-[10px]">remove</span>
+<span class="text-[10px] font-bold text-body">0.00%</span>
+</div>
+</div>
+<div>
+<p class="text-2xl font-bold text-heading dark:text-white tracking-tight">0.009</p>
+<p class="text-xs text-body dark:text-gray-400 mt-1">Last updated 5m ago</p>
+</div>
+</div>
+<!-- Card 4: TRY -->
+<div class="bg-surface dark:bg-gray-800 rounded-lg p-4 shadow-soft flex flex-col gap-3 hover:translate-y-[-2px] transition-transform duration-200">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-gray-50 dark:bg-gray-700 flex items-center justify-center overflow-hidden border border-gray-100 dark:border-gray-600">
+<img alt="Turkey Flag" class="w-full h-full object-cover" data-alt="Turkey flag icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPQZD0IB6THZ-b3GM3zhvuOBhak1KddSLE_aGDJUyBwXgBlbFKxFHVf4DsxYbnbT0uZxtD8NHGROw2oNxUKDAWOZhhE2mmRXPO5WBHbu1kR__RwNKHHKm0no3_fY0_CPFVAWdV4UGXqEdSgYNc1nAHeEk6HaCbjc0iWZc2R3yOCuhGw1hqPz-_ZitmKnRyaRMQ-_sE2VA-WCw89WFAa2G5ei4j9i3zwjYRaZlncVUBDyDQH8TaHJ4h8UZHS0f_4Y07TVJ8claemD6g"/>
+</div>
+<span class="font-bold text-heading dark:text-white">TRY</span>
+</div>
+<div class="bg-terracotta/10 rounded-md px-1.5 py-0.5 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-terracotta text-[10px]">trending_down</span>
+<span class="text-[10px] font-bold text-terracotta">-0.02%</span>
+</div>
+</div>
+<div>
+<p class="text-2xl font-bold text-heading dark:text-white tracking-tight">1.15</p>
+<p class="text-xs text-body dark:text-gray-400 mt-1">Last updated 10m ago</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Extra Action: Add Currency -->
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 p-4 text-sm font-medium text-body dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+            Add Currency Pair
+        </button>
+</div>
+<!-- Bottom Navigation Mockup -->
+<div class="fixed bottom-0 left-0 right-0 bg-surface dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 px-6 py-3 z-50">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<div class="flex flex-col items-center gap-1 opacity-50 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-50 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined">credit_card</span>
+<span class="text-[10px] font-medium">Cards</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary cursor-pointer relative">
+<!-- Active Indicator dot -->
+<div class="absolute -top-3 w-8 h-1 bg-primary rounded-b-full"></div>
+<span class="material-symbols-outlined fill-current">calculate</span>
+<span class="text-[10px] font-medium">Tools</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-50 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="text-[10px] font-medium">Budget</span>
+</div>
+<div class="flex flex-col items-center gap-1 opacity-50 hover:opacity-100 cursor-pointer">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="text-[10px] font-medium">Profile</span>
+</div>
+</div>
+</div>
+</body></html>
